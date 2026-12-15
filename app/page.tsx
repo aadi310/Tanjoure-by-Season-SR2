@@ -29,7 +29,7 @@ import {
 /*  OPTION B: "LIGHT ATELIER"                                          */
 /*  The opposite of Option A. A light, airy, editorial page: a violet  */
 /*  header with a summary card floating over it, white cards on a      */
-/*  lilac-white ground, fabric swatches for each piece, a membership   */
+/*  lilac-white ground, a membership   */
 /*  card for loyalty, tap-to-reveal coupons, and a bottom-sheet for    */
 /*  past orders. Left-aligned, Gilda Display + Figtree.                */
 /* ------------------------------------------------------------------ */
@@ -97,8 +97,6 @@ const BANNERS = [
 const COUPONS = [
   { code: "TANJOURE500", amount: "₹500", sub: "off", title: "A little something for next time", text: "Off your next bill above ₹5,000", valid: "Valid till 31-01-2027" },
   { code: "FESTIVE10", amount: "10%", sub: "off", title: "Festive suits and kurti sets", text: "Minimum bill ₹3,000", valid: "Valid till 28-02-2027" },
-  { code: "BRIDAL1000", amount: "₹1,000", sub: "off", title: "Bridal and sangeet wear", text: "On outfits above ₹15,000", valid: "Valid till 31-03-2027" },
-  { code: "SAREEFALL", amount: "Free", sub: "fall & pico", title: "On your next saree", text: "Free fall and pico with any saree", valid: "Valid till 31-01-2027" },
 ]
 
 const PROGRAM = "Season Circle"
@@ -173,14 +171,12 @@ const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 /* ------------------------------------------------------------------ */
 /*  DATA (sample). SKUs and prices are illustrative, not the brand's.  */
 /*  GST: 5% up to ₹2,500 per piece, 18% above. Confirm with their CA.  */
-/*  swatch = the fabric colour shown as a dot next to each piece.      */
 /* ------------------------------------------------------------------ */
 type RawItem = {
   id: number
   name: string
   category: string
   colour: string
-  swatch: string
   size: string
   sku: string
   hsn: string
@@ -206,9 +202,9 @@ const RAW_RECEIPTS: Record<ReceiptId, RawReceipt> = {
     associate: "Kavita",
     payment: "PhonePe · UPI",
     items: [
-      { id: 0, name: "Banarasi Silk Saree", category: "Saree", colour: "Wine with gold zari", swatch: "#6E1F3A", size: "Free size", sku: "TBS-SR-0412", hsn: "5007", price: 8990, qty: 1 },
-      { id: 1, name: "Chikankari Kurti Set", category: "Kurti set", colour: "Ivory", swatch: "#EFE6D2", size: "M", sku: "TBS-KS-1187", hsn: "6204", price: 3490, qty: 1 },
-      { id: 2, name: "Straight Cotton Suit", category: "Suit set", colour: "Mustard", swatch: "#D9A520", size: "L", sku: "TBS-SU-0733", hsn: "6204", price: 2190, qty: 1 },
+      { id: 0, name: "Banarasi Silk Saree", category: "Saree", colour: "Wine with gold zari", size: "Free size", sku: "TBS-SR-0412", hsn: "5007", price: 8990, qty: 1 },
+      { id: 1, name: "Chikankari Kurti Set", category: "Kurti set", colour: "Ivory", size: "M", sku: "TBS-KS-1187", hsn: "6204", price: 3490, qty: 1 },
+      { id: 2, name: "Straight Cotton Suit", category: "Suit set", colour: "Mustard", size: "L", sku: "TBS-SU-0733", hsn: "6204", price: 2190, qty: 1 },
     ],
   },
   hist1: {
@@ -218,8 +214,8 @@ const RAW_RECEIPTS: Record<ReceiptId, RawReceipt> = {
     associate: "Kavita",
     payment: "Visa •••• 4532",
     items: [
-      { id: 0, name: "Anarkali Festive Suit", category: "Suit set", colour: "Emerald green", swatch: "#1F7A5A", size: "M", sku: "TBS-SU-0801", hsn: "6204", price: 4990, qty: 1 },
-      { id: 1, name: "Zari Border Dupatta", category: "Dupatta", colour: "Wine", swatch: "#6E1F3A", size: "Free size", sku: "TBS-DU-0156", hsn: "6214", price: 1290, qty: 1 },
+      { id: 0, name: "Anarkali Festive Suit", category: "Suit set", colour: "Emerald green", size: "M", sku: "TBS-SU-0801", hsn: "6204", price: 4990, qty: 1 },
+      { id: 1, name: "Zari Border Dupatta", category: "Dupatta", colour: "Wine", size: "Free size", sku: "TBS-DU-0156", hsn: "6214", price: 1290, qty: 1 },
     ],
   },
   hist2: {
@@ -229,8 +225,8 @@ const RAW_RECEIPTS: Record<ReceiptId, RawReceipt> = {
     associate: "Pooja",
     payment: "Cash",
     items: [
-      { id: 0, name: "Block Print Cotton Kurti", category: "Kurti", colour: "Indigo", swatch: "#2F3E86", size: "M", sku: "TBS-KU-0290", hsn: "6206", price: 1490, qty: 1 },
-      { id: 1, name: "Mirror Work Co-ord Set", category: "Co-ord set", colour: "Sage", swatch: "#9AAE8C", size: "S", sku: "TBS-CO-0455", hsn: "6204", price: 3290, qty: 1 },
+      { id: 0, name: "Block Print Cotton Kurti", category: "Kurti", colour: "Indigo", size: "M", sku: "TBS-KU-0290", hsn: "6206", price: 1490, qty: 1 },
+      { id: 1, name: "Mirror Work Co-ord Set", category: "Co-ord set", colour: "Sage", size: "S", sku: "TBS-CO-0455", hsn: "6204", price: 3290, qty: 1 },
     ],
   },
 }
@@ -511,7 +507,12 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
                 <BadgeCheck className="h-4 w-4" /> Paid
               </span>
             </div>
-            <p className="relative mt-5 text-[15px] font-light text-white/80">Thank you for shopping with us, {customerName}</p>
+            <div className="relative mt-5">
+              <p className="text-[18px] font-light text-white/85">Thank you for shopping with us</p>
+              <div style={{ ...DISPLAY, color: GOLD_SOFT }} className="mt-1 text-[46px] leading-tight">
+                {customerName}
+              </div>
+            </div>
           </header>
 
           <Card className="relative z-10 -mt-[72px] p-5">
@@ -541,16 +542,16 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
               </div>
             </div>
 
-            <dl className="mt-5 grid grid-cols-1 gap-2.5 border-t pt-4 text-[14px]" style={{ borderColor: LINE }}>
+            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t pt-4" style={{ borderColor: LINE }}>
               {[
                 ["Receipt no.", receipt.id],
-                ["Date", `${receipt.date} · ${receipt.time}`],
+                ["Date", `${receipt.date} · ${receipt.time.slice(0, 5)}`],
                 ["Styled by", receipt.associate],
                 ["Paid via", receipt.payment],
               ].map(([k, v]) => (
-                <div key={k} className="flex items-baseline justify-between gap-3">
-                  <dt style={{ color: MUTED }}>{k}</dt>
-                  <dd className="truncate text-right font-semibold">{v}</dd>
+                <div key={k} className="min-w-0">
+                  <dt className="text-[12.5px]" style={{ color: MUTED }}>{k}</dt>
+                  <dd className="mt-0.5 truncate text-[14.5px] font-semibold">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -584,11 +585,6 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
                 return (
                   <div key={item.id} className="py-3.5 first:pt-0" style={{ borderColor: LINE }}>
                     <button type="button" onClick={() => toggle(item.id)} aria-expanded={open} className="flex w-full items-center gap-3.5 text-left">
-                      <span
-                        aria-hidden="true"
-                        className="h-12 w-12 shrink-0 rounded-full"
-                        style={{ background: item.swatch, boxShadow: `0 0 0 2px #fff, 0 0 0 3.5px ${GOLD}` }}
-                      />
                       <span className="min-w-0 flex-1">
                         <span className="block text-[16px] font-semibold leading-snug">{item.name}</span>
                         <span className="mt-0.5 block text-[13.5px]" style={{ color: MUTED }}>
@@ -638,8 +634,8 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
               ))}
             </div>
             <div className="mt-4 flex items-baseline justify-between rounded-2xl px-4 py-3.5" style={{ background: TINT }}>
-              <span className="text-[15px] font-semibold" style={{ color: VIOLET }}>Total paid</span>
-              <span style={{ ...DISPLAY, color: VIOLET }} className="text-[30px] leading-none">{fmt(receipt.total)}</span>
+              <span className="text-[21px] font-semibold" style={{ color: VIOLET }}>Total paid</span>
+              <span style={{ ...DISPLAY, color: VIOLET }} className="text-[40px] leading-none">{fmt(receipt.total)}</span>
             </div>
             <p className="mt-3 text-[13px] leading-relaxed" style={{ color: MUTED }}>{inrWords(receipt.total)}</p>
           </Card>
@@ -714,6 +710,22 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
               </>
             )}
           </Card>
+
+          {/* ============ BANNERS (swipe strip) ============ */}
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {BANNERS.map((b, i) => (
+              <a
+                key={b.src}
+                href={BRAND.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-[86%] shrink-0 snap-center overflow-hidden rounded-[22px] border"
+                style={{ borderColor: LINE }}
+              >
+                <Image src={b.src} alt={b.alt} width={BANNER_W} height={BANNER_H} sizes="(max-width: 448px) 86vw, 385px" priority={i === 0} className="h-auto w-full" />
+              </a>
+            ))}
+          </div>
 
           {/* ============ COUPONS (tap to reveal) ============ */}
           <Card className="p-5">
@@ -902,22 +914,6 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
               </button>
             </Card>
           )}
-
-          {/* ============ BANNERS (swipe strip) ============ */}
-          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {BANNERS.map((b, i) => (
-              <a
-                key={b.src}
-                href={BRAND.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-[86%] shrink-0 snap-center overflow-hidden rounded-[22px] border"
-                style={{ borderColor: LINE }}
-              >
-                <Image src={b.src} alt={b.alt} width={BANNER_W} height={BANNER_H} sizes="(max-width: 448px) 86vw, 385px" priority={i === 0} className="h-auto w-full" />
-              </a>
-            ))}
-          </div>
 
           {/* ============ VISIT US ============ */}
           <Card className="p-5">
