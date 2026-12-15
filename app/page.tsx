@@ -38,9 +38,9 @@ const display = Gilda_Display({
   weight: "400",
   variable: "--font-display",
 })
+/* Figtree is a variable font, so no `weight` option: Turbopack rejects a weight array for variable fonts */
 const body = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
 })
 const DISPLAY: React.CSSProperties = { fontFamily: "var(--font-display), Georgia, serif" }
