@@ -497,7 +497,7 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
         className="relative mx-auto w-full max-w-md overflow-hidden md:rounded-[36px] md:shadow-[0_40px_90px_-30px_rgba(63,10,104,0.55)]"
         style={{ background: LILAC, color: INK, fontFamily: "var(--font-body), system-ui, sans-serif" }}
       >
-        <div className="flex flex-col gap-4 pb-8">
+        <div className="flex flex-col gap-4 pb-6">
           {/* ============ HEADER + SUMMARY ============ */}
           <header className="relative overflow-hidden px-5 pb-20 pt-6" style={{ background: HEADER_BG }}>
             <PetalPattern id="tbsPetalHeader" />
@@ -993,7 +993,7 @@ td{padding:13px 8px;border-bottom:1px solid #E7DFF0;vertical-align:top;font-size
             <Image src="/images/design-mode/RDEP%20cropped.png" alt="RDEP" width={120} height={40} className="h-5 w-auto" />
           </div>
 
-          <div id="height-marker" style={{ height: "1px" }} />
+          <div id="height-marker" className="-mt-4" style={{ height: "1px" }} />
         </div>
 
         {toast && (
